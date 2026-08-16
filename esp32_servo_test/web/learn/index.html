@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#7ec8ff" />
+    <title>石化倒计时 · 五指城冒险</title>
+    <meta name="description" content="青少年 AI 闯关冒险：观察、实验并验证 21 个手部关键点，帮助仿生手小五找回感知与行动能力。" />
+    <link rel="stylesheet" href="/learn/styles.css?v=6" />
+  </head>
+  <body data-scene="home">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="world">
+      <aside class="trail-panel">
+        <a class="logo" href="#/home">
+          <img class="mascot-img" src="/learn/assets/mascot.png" width="72" height="72" alt="" />
+          <span>
+            <small>石化倒计时</small>
+            <strong>灵灵的冒险队</strong>
+          </span>
+        </a>
+        <div class="speech" id="guideTalk">先看证据，再做决定。我们一起帮小五找回 21 颗追踪星。</div>
+        <p class="xp">
+          <span>石化解除</span>
+          <b id="xpText">0 / 7</b>
+        </p>
+        <div class="xp-track" aria-hidden="true"><i id="xpFill"></i></div>
+        <div class="stone-hand" id="stoneHand" aria-label="小五的五指石化"></div>
+        <nav id="nav" class="trail"></nav>
+        <a class="lab-link" href="/">回到真机控制台</a>
+      </aside>
+      <main id="stage" class="stage"></main>
+    </div>
+    <script type="module" src="/learn/app.js?v=6"></script>
+  </body>
+</html>

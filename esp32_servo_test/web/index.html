@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0d0b" />
+    <title>仿生灵巧手控制台</title>
+    <meta name="description" content="视觉手势驱动五指舵机灵巧手，并在页面模拟映射" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js",
+          "three/addons/": "/vendor/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-shell hand-page">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-copy">
+          <p class="eyebrow">VISION → SERVO → SIM</p>
+          <h1>仿生灵巧手控制台</h1>
+        </div>
+        <a href="/learn/" style="color:#b9ff38;font-size:13px;margin-right:8px">五指城冒险</a>
+        <div id="connectionBadge" class="connection-badge is-checking">
+          <span class="status-dot"></span>
+          <span id="connectionText">正在连接</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hand-hero">
+          <div class="vision-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="section-kicker">CAMERA VISION</p>
+                <h2>人手姿态识别</h2>
+              </div>
+              <div class="master-actions">
+                <button id="startCameraBtn" class="btn btn-primary">启动摄像头</button>
+                <button id="openMediaBtn" class="btn btn-secondary">打开视频/图片</button>
+                <button id="sampleBtn" class="btn btn-secondary">示例图自检</button>
+                <button id="stopCameraBtn" class="btn btn-secondary" disabled>停止</button>
+                <input id="mediaFile" type="file" accept="video/*,image/*" hidden />
+              </div>
+            </div>
+            <div class="video-stage">
+              <video id="inputVideo" playsinline muted></video>
+              <img id="inputImage" alt="" />
+              <canvas id="overlayCanvas"></canvas>
+              <div id="visionHint" class="vision-hint">先打开视频/图片或启动摄像头，确认 21 个关键点后再同步舵机</div>
+            </div>
+            <div class="pose-strip">
+              <div><span>识别姿势</span><strong id="poseLabel">--</strong></div>
+              <div><span>关键点</span><strong id="landmarkLabel">0 / 21</strong></div>
+              <div><span>同步舵机</span><strong id="syncLabel">关闭</strong></div>
+              <div><span>帧率</span><strong id="fpsLabel">0</strong></div>
+            </div>
+            <div id="curlMeters" class="curl-meters"></div>
+          </div>
+
+          <div class="sim-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="section-kicker">HAND SIMULATION · 3D</p>
+                <h2>页面灵巧手映射</h2>
+              </div>
+              <label class="toggle">
+                <input id="mirrorToggle" type="checkbox" checked />
+                <span>镜像显示</span>
+              </label>
+            </div>
+            <div class="sim-stage">
+              <canvas id="simCanvas"></canvas>
+              <div class="sim-overlay">
+                <span class="sim-kicker">3D DEXTEROUS HAND</span>
+                <strong id="simPoseLabel">--</strong>
+                <span class="sim-hint">拖动旋转 · 滚轮缩放</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="controls-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">MAPPING / 5 SERVOS</p>
+              <h2>五指舵机映射</h2>
+            </div>
+            <div class="master-actions">
+              <label class="toggle">
+                <input id="syncToggle" type="checkbox" />
+                <span>视觉反向同步到舵机</span>
+              </label>
+              <button class="btn btn-secondary" data-command="OPEN">张开</button>
+              <button class="btn btn-secondary" data-command="FIST">握拳</button>
+              <button class="btn btn-primary" data-command="CENTER">回中</button>
+            </div>
+          </div>
+
+          <div id="fingerGrid" class="finger-grid"></div>
+        </section>
+
+        <section class="activity-panel" aria-live="polite">
+          <div class="activity-heading">
+            <div><span class="terminal-mark">&gt;_</span><span>操作日志</span></div>
+            <button id="refreshButton" class="text-button">刷新设备状态</button>
+          </div>
+          <ol id="activityLog" class="activity-log">
+            <li><time>--:--:--</time><span>控制台就绪。请允许浏览器使用摄像头。</span></li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <span>http://127.0.0.1:8766</span>
+        <span>MediaPipe Hands · PCA9685 CH0-CH4 · COM8</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/app.js?v=8"></script>
+  </body>
+</html>

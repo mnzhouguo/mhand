@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0d0b" />
+    <title>ESP32-C3 控制台</title>
+    <meta name="description" content="通过 COM8 控制 ESP32-C3 板载 LED" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-copy">
+          <p class="eyebrow">LOCAL HARDWARE CONSOLE</p>
+          <h1>ESP32-C3 控制台</h1>
+        </div>
+        <div id="connectionBadge" class="connection-badge is-checking">
+          <span class="status-dot"></span>
+          <span id="connectionText">正在连接</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="section-kicker">DEVICE / 01</p>
+            <h2>合宙 CORE<br />ESP32-C3</h2>
+            <p class="lede">两路板载 LED 的实时串口控制面板。所有操作在本机完成，不经过云端。</p>
+            <dl class="device-meta">
+              <div><dt>端口</dt><dd id="portValue">COM8</dd></div>
+              <div><dt>速率</dt><dd>115200</dd></div>
+              <div><dt>Flash</dt><dd>4 MB</dd></div>
+            </dl>
+          </div>
+
+          <div class="board-stage" aria-label="ESP32-C3 开发板状态示意图">
+            <div class="signal-grid" aria-hidden="true"></div>
+            <div class="board">
+              <div class="usb-port"><span></span></div>
+              <div class="board-label">CORE<br /><strong>ESP32-C3</strong></div>
+              <div class="chip"><span>RISC-V</span><small>160 MHz</small></div>
+              <div class="antenna" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div id="boardLedD4" class="board-led led-d4"><span></span><small>D4</small></div>
+              <div id="boardLedD5" class="board-led led-d5"><span></span><small>D5</small></div>
+              <div class="pin-row pin-row-left" aria-hidden="true"></div>
+              <div class="pin-row pin-row-right" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="controls-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">OUTPUT CONTROL</p>
+              <h2>板载 LED</h2>
+            </div>
+            <div class="master-actions">
+              <button class="btn btn-secondary" data-command="ALL OFF">全部关闭</button>
+              <button class="btn btn-primary" data-command="ALL ON">全部开启</button>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <article class="led-card" data-led="d4">
+              <div class="card-topline"><span>LED / D4</span><span class="pin-label">GPIO 12</span></div>
+              <div class="led-readout">
+                <div class="lamp" id="lampD4"><span></span></div>
+                <div><p class="state-label">当前状态</p><p class="state-value" id="stateD4">未知</p></div>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-off" data-command="D4 OFF">关闭</button>
+                <button class="btn btn-ghost" data-command="BLINK D4">闪烁</button>
+                <button class="btn btn-on" data-command="D4 ON">开启</button>
+              </div>
+            </article>
+
+            <article class="led-card" data-led="d5">
+              <div class="card-topline"><span>LED / D5</span><span class="pin-label">GPIO 13</span></div>
+              <div class="led-readout">
+                <div class="lamp" id="lampD5"><span></span></div>
+                <div><p class="state-label">当前状态</p><p class="state-value" id="stateD5">未知</p></div>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-off" data-command="D5 OFF">关闭</button>
+                <button class="btn btn-ghost" data-command="BLINK D5">闪烁</button>
+                <button class="btn btn-on" data-command="D5 ON">开启</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="activity-panel" aria-live="polite">
+          <div class="activity-heading">
+            <div><span class="terminal-mark">&gt;_</span><span>操作日志</span></div>
+            <button id="refreshButton" class="text-button">刷新状态</button>
+          </div>
+          <ol id="activityLog" class="activity-log">
+            <li><time>--:--:--</time><span>控制台正在初始化…</span></li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <span>LOCALHOST / COM8</span>
+        <span>ESP32-C3 · DIO MODE</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
